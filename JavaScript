@@ -1,0 +1,14 @@
+const DATA_KASIR = {
+    users: [
+        {
+            id:"kasir-001",
+            name:"m.fakhri nur ikhwan",
+            api:"KASIR-001-2026"
+        },
+        {
+            id:"kasir-002",
+            name:"arjuna ali p.",
+            api:"KASIR-002-2026"
+        }
+    ]
+};
