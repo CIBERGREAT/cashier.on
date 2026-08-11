@@ -1,0 +1,271 @@
+```html
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KasirKu - Login</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: Arial, Helvetica, sans-serif;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background:
+        radial-gradient(circle at top left, #60a5fa, transparent 35%),
+        radial-gradient(circle at bottom right, #8b5cf6, transparent 35%),
+        #0f172a;
+}
+
+.login-card {
+    width: 100%;
+    max-width: 430px;
+    background: white;
+    padding: 35px;
+    border-radius: 24px;
+    box-shadow: 0 25px 70px rgba(0,0,0,.3);
+}
+
+.logo {
+    width: 65px;
+    height: 65px;
+    border-radius: 18px;
+    background: linear-gradient(135deg,#2563eb,#7c3aed);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 30px;
+    margin-bottom: 18px;
+}
+
+h1 {
+    margin: 0 0 7px;
+    color: #0f172a;
+}
+
+p {
+    color: #64748b;
+    margin-bottom: 25px;
+}
+
+label {
+    display: block;
+    font-size: 13px;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+input {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #e2e8f0;
+    border-radius: 11px;
+    font-size: 15px;
+    outline: none;
+}
+
+input:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37,99,235,.1);
+}
+
+button {
+    width: 100%;
+    border: 0;
+    padding: 14px;
+    border-radius: 11px;
+    background: #2563eb;
+    color: white;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 15px;
+}
+
+button:hover {
+    background: #1d4ed8;
+}
+
+.error {
+    display: none;
+    background: #fee2e2;
+    color: #991b1b;
+    padding: 12px;
+    border-radius: 10px;
+    margin-bottom: 15px;
+    font-size: 13px;
+}
+
+.info {
+    margin-top: 20px;
+    background: #f8fafc;
+    border-radius: 12px;
+    padding: 15px;
+    font-size: 12px;
+    color: #64748b;
+    line-height: 1.7;
+}
+
+code {
+    color: #2563eb;
+    font-weight: bold;
+}
+</style>
+</head>
+
+<body>
+
+<div class="login-card">
+
+    <div class="logo">🛒</div>
+
+    <h1>KasirKu</h1>
+
+    <p>
+        Masukkan API kasir untuk masuk.
+        Nama operator akan terdeteksi otomatis.
+    </p>
+
+    <div class="error" id="error">
+        API kasir tidak ditemukan.
+    </div>
+
+    <form id="loginForm">
+
+        <label>
+            API / Kode Kasir
+        </label>
+
+        <input
+            type="password"
+            id="api"
+            placeholder="Masukkan API kasir"
+            autocomplete="off"
+            required
+        >
+
+        <button type="submit">
+            🔐 Masuk ke Sistem Kasir
+        </button>
+
+    </form>
+
+    <div class="info">
+
+        <b>API Kasir tersedia:</b>
+
+        <br><br>
+
+        Kasir 1:
+        <code>KASIR-001-2026</code>
+
+        <br>
+        → m.fakhri nur ikhwan
+
+        <br><br>
+
+        Kasir 2:
+        <code>KASIR-002-2026</code>
+
+        <br>
+        → arjuna ali p.
+
+    </div>
+
+</div>
+
+<script>
+
+/*
+    Karena data kasir berada di file
+    data-kasir.html, index.html akan
+    membacanya melalui iframe tersembunyi.
+*/
+
+let dataFrame = document.createElement("iframe");
+
+dataFrame.style.display = "none";
+
+dataFrame.src = "data-kasir.html";
+
+document.body.appendChild(dataFrame);
+
+
+/*
+    Proses login.
+*/
+
+document
+.getElementById("loginForm")
+.addEventListener("submit", function(e) {
+
+    e.preventDefault();
+
+    const api =
+        document
+        .getElementById("api")
+        .value
+        .trim();
+
+    const frameWindow =
+        dataFrame.contentWindow;
+
+    /*
+        DATA_KASIR berasal dari
+        data-kasir.html.
+    */
+
+    const users =
+        frameWindow.DATA_KASIR.users;
+
+    const user =
+        users.find(
+            item => item.api === api
+        );
+
+    if (!user) {
+
+        document
+        .getElementById("error")
+        .style.display = "block";
+
+        return;
+    }
+
+    /*
+        Simpan identitas login sementara.
+    */
+
+    sessionStorage.setItem(
+        "kasir_login_api",
+        user.api
+    );
+
+    sessionStorage.setItem(
+        "kasir_login_name",
+        user.name
+    );
+
+    /*
+        Pindah ke aplikasi kasir.
+    */
+
+    window.location.href =
+        "data-kasir.html";
+
+});
+
+</script>
+
+</body>
+</html>
+```
