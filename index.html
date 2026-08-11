@@ -4,265 +4,3318 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>KasirKu - Login</title>
+<title>KasirKu - Sistem Kasir</title>
 
 <style>
+:root {
+    --primary:#2563eb;
+    --primary-dark:#1d4ed8;
+    --success:#16a34a;
+    --danger:#dc2626;
+    --warning:#f59e0b;
+    --dark:#0f172a;
+    --bg:#f1f5f9;
+    --white:#fff;
+    --muted:#64748b;
+    --border:#e2e8f0;
+    --shadow:0 10px 30px rgba(15,23,42,.08);
+}
+
 * {
-    box-sizing: border-box;
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
 }
 
 body {
-    margin: 0;
-    min-height: 100vh;
-    font-family: Arial, Helvetica, sans-serif;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 20px;
+    font-family:Arial,Helvetica,sans-serif;
+    background:var(--bg);
+    color:#0f172a;
+}
+
+/* ================= LOGIN ================= */
+
+.login-page {
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:20px;
     background:
-        radial-gradient(circle at top left, #60a5fa, transparent 35%),
-        radial-gradient(circle at bottom right, #8b5cf6, transparent 35%),
+        radial-gradient(circle at top left,#60a5fa,transparent 35%),
+        radial-gradient(circle at bottom right,#8b5cf6,transparent 35%),
         #0f172a;
 }
 
 .login-card {
-    width: 100%;
-    max-width: 430px;
-    background: white;
-    padding: 35px;
-    border-radius: 24px;
-    box-shadow: 0 25px 70px rgba(0,0,0,.3);
+    width:100%;
+    max-width:430px;
+    background:white;
+    border-radius:25px;
+    padding:35px;
+    box-shadow:0 25px 70px rgba(0,0,0,.3);
 }
 
 .logo {
-    width: 65px;
-    height: 65px;
-    border-radius: 18px;
-    background: linear-gradient(135deg,#2563eb,#7c3aed);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: white;
-    font-size: 30px;
-    margin-bottom: 18px;
+    width:65px;
+    height:65px;
+    border-radius:18px;
+    background:linear-gradient(135deg,#2563eb,#7c3aed);
+    color:white;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:30px;
+    margin-bottom:18px;
 }
 
-h1 {
-    margin: 0 0 7px;
-    color: #0f172a;
+.login-card h1 {
+    font-size:28px;
+    margin-bottom:7px;
 }
 
-p {
-    color: #64748b;
-    margin-bottom: 25px;
+.login-card > p {
+    color:var(--muted);
+    margin-bottom:25px;
+}
+
+.form-group {
+    margin-bottom:17px;
 }
 
 label {
-    display: block;
-    font-size: 13px;
-    font-weight: bold;
-    margin-bottom: 8px;
+    display:block;
+    font-size:13px;
+    font-weight:bold;
+    margin-bottom:8px;
 }
 
-input {
-    width: 100%;
-    padding: 14px;
-    border: 1px solid #e2e8f0;
-    border-radius: 11px;
-    font-size: 15px;
-    outline: none;
+input,select {
+    width:100%;
+    padding:13px 14px;
+    border:1px solid var(--border);
+    border-radius:11px;
+    font-size:15px;
+    outline:none;
 }
 
 input:focus {
-    border-color: #2563eb;
-    box-shadow: 0 0 0 3px rgba(37,99,235,.1);
+    border-color:var(--primary);
+    box-shadow:0 0 0 3px rgba(37,99,235,.1);
 }
 
-button {
-    width: 100%;
-    border: 0;
-    padding: 14px;
-    border-radius: 11px;
-    background: #2563eb;
-    color: white;
-    font-size: 15px;
-    font-weight: bold;
-    cursor: pointer;
-    margin-top: 15px;
+.btn {
+    border:0;
+    padding:13px 17px;
+    border-radius:11px;
+    font-weight:bold;
+    cursor:pointer;
+    transition:.2s;
 }
 
-button:hover {
-    background: #1d4ed8;
+.btn:hover {
+    transform:translateY(-1px);
 }
 
-.error {
-    display: none;
-    background: #fee2e2;
-    color: #991b1b;
-    padding: 12px;
-    border-radius: 10px;
-    margin-bottom: 15px;
-    font-size: 13px;
+.btn-primary {
+    background:var(--primary);
+    color:white;
 }
 
-.info {
-    margin-top: 20px;
-    background: #f8fafc;
-    border-radius: 12px;
-    padding: 15px;
-    font-size: 12px;
-    color: #64748b;
-    line-height: 1.7;
+.btn-primary:hover {
+    background:var(--primary-dark);
 }
 
-code {
-    color: #2563eb;
-    font-weight: bold;
+.btn-success {
+    background:var(--success);
+    color:white;
+}
+
+.btn-danger {
+    background:var(--danger);
+    color:white;
+}
+
+.btn-secondary {
+    background:#475569;
+    color:white;
+}
+
+.btn-light {
+    background:#e2e8f0;
+    color:#0f172a;
+}
+
+.full {
+    width:100%;
+}
+
+.login-error {
+    display:none;
+    padding:12px;
+    border-radius:10px;
+    background:#fee2e2;
+    color:#991b1b;
+    font-size:13px;
+    margin-bottom:15px;
+}
+
+.login-info {
+    margin-top:18px;
+    padding:14px;
+    background:#f8fafc;
+    border-radius:12px;
+    font-size:12px;
+    color:#64748b;
+}
+
+/* ================= APP ================= */
+
+.app {
+    display:none;
+    min-height:100vh;
+}
+
+.sidebar {
+    position:fixed;
+    left:0;
+    top:0;
+    bottom:0;
+    width:250px;
+    background:var(--dark);
+    color:white;
+    padding:25px 16px;
+    z-index:20;
+}
+
+.brand {
+    display:flex;
+    align-items:center;
+    gap:10px;
+    font-size:21px;
+    font-weight:800;
+    padding:0 10px 25px;
+}
+
+.brand-icon {
+    width:42px;
+    height:42px;
+    border-radius:12px;
+    background:var(--primary);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+
+.nav-item {
+    width:100%;
+    border:0;
+    background:transparent;
+    color:#cbd5e1;
+    padding:13px 14px;
+    text-align:left;
+    border-radius:10px;
+    margin-bottom:6px;
+    cursor:pointer;
+    font-weight:bold;
+}
+
+.nav-item:hover,
+.nav-item.active {
+    background:#1e293b;
+    color:white;
+}
+
+.user-box {
+    position:absolute;
+    left:16px;
+    right:16px;
+    bottom:20px;
+    padding:14px;
+    background:#1e293b;
+    border-radius:13px;
+}
+
+.user-name {
+    font-weight:bold;
+    font-size:13px;
+}
+
+.user-role {
+    color:#94a3b8;
+    font-size:11px;
+    margin-top:4px;
+}
+
+.main {
+    margin-left:250px;
+    padding:25px;
+}
+
+.mobile-header {
+    display:none;
+}
+
+.topbar {
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:22px;
+}
+
+.topbar h2 {
+    font-size:26px;
+}
+
+.page {
+    display:none;
+}
+
+.page.active {
+    display:block;
+}
+
+/* ================= DASHBOARD ================= */
+
+.stats {
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:16px;
+    margin-bottom:20px;
+}
+
+.stat-card {
+    background:white;
+    border-radius:17px;
+    padding:20px;
+    box-shadow:var(--shadow);
+}
+
+.stat-label {
+    color:var(--muted);
+    font-size:13px;
+    margin-bottom:8px;
+}
+
+.stat-value {
+    font-size:24px;
+    font-weight:900;
+}
+
+.card {
+    background:white;
+    border-radius:18px;
+    padding:20px;
+    box-shadow:var(--shadow);
+}
+
+.card-title {
+    font-size:18px;
+    font-weight:800;
+    margin-bottom:17px;
+}
+
+/* ================= POS ================= */
+
+.pos-grid {
+    display:grid;
+    grid-template-columns:1.3fr .7fr;
+    gap:20px;
+}
+
+.products {
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:15px;
+}
+
+.product-card {
+    border:1px solid var(--border);
+    border-radius:15px;
+    padding:18px;
+    cursor:pointer;
+    transition:.2s;
+}
+
+.product-card:hover {
+    border-color:var(--primary);
+    transform:translateY(-2px);
+    box-shadow:0 8px 20px rgba(37,99,235,.1);
+}
+
+.product-icon {
+    width:50px;
+    height:50px;
+    background:#eff6ff;
+    border-radius:13px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:25px;
+    margin-bottom:12px;
+}
+
+.product-name {
+    font-weight:800;
+    margin-bottom:5px;
+}
+
+.product-price {
+    color:var(--primary);
+    font-weight:900;
+}
+
+.product-info {
+    font-size:11px;
+    color:var(--muted);
+    margin-top:7px;
+}
+
+.cart {
+    position:sticky;
+    top:20px;
+}
+
+.cart-items {
+    max-height:370px;
+    overflow:auto;
+}
+
+.cart-empty {
+    padding:35px 10px;
+    text-align:center;
+    color:var(--muted);
+}
+
+.cart-item {
+    display:flex;
+    justify-content:space-between;
+    gap:10px;
+    padding:13px 0;
+    border-bottom:1px solid var(--border);
+}
+
+.cart-item-name {
+    font-size:14px;
+    font-weight:bold;
+}
+
+.cart-item-price {
+    color:var(--muted);
+    font-size:11px;
+    margin-top:4px;
+}
+
+.qty {
+    display:flex;
+    align-items:center;
+    gap:7px;
+    margin-top:7px;
+}
+
+.qty button {
+    width:27px;
+    height:27px;
+    border:0;
+    border-radius:7px;
+    background:#e2e8f0;
+    cursor:pointer;
+    font-weight:bold;
+}
+
+.cart-summary {
+    border-top:2px solid var(--border);
+    margin-top:15px;
+    padding-top:15px;
+}
+
+.summary-row {
+    display:flex;
+    justify-content:space-between;
+    margin-bottom:9px;
+    font-size:14px;
+}
+
+.summary-row.total {
+    font-size:20px;
+    font-weight:900;
+    margin-top:12px;
+}
+
+.discount {
+    color:var(--success);
+}
+
+/* ================= TABLE ================= */
+
+.table-wrapper {
+    overflow-x:auto;
+}
+
+table {
+    width:100%;
+    border-collapse:collapse;
+}
+
+th,td {
+    padding:14px;
+    border-bottom:1px solid var(--border);
+    text-align:left;
+    font-size:13px;
+}
+
+th {
+    color:var(--muted);
+    font-size:11px;
+    text-transform:uppercase;
+}
+
+.badge {
+    background:#dbeafe;
+    color:#1d4ed8;
+    padding:5px 9px;
+    border-radius:20px;
+    font-size:10px;
+    font-weight:bold;
+}
+
+/* ================= SETTINGS ================= */
+
+.settings-grid {
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:20px;
+}
+
+.product-setting {
+    border:1px solid var(--border);
+    border-radius:15px;
+    padding:17px;
+    margin-bottom:15px;
+}
+
+.setting-title {
+    font-weight:900;
+    margin-bottom:15px;
+}
+
+.input-row {
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:12px;
+}
+
+.api-user {
+    border:1px solid var(--border);
+    border-radius:15px;
+    padding:17px;
+    margin-bottom:15px;
+}
+
+.api-user-title {
+    font-weight:900;
+    margin-bottom:13px;
+}
+
+.api-identity {
+    padding:12px;
+    background:#eff6ff;
+    color:#1d4ed8;
+    border-radius:10px;
+    font-size:13px;
+    margin-bottom:13px;
+}
+
+/* ================= MODAL ================= */
+
+.modal {
+    display:none;
+    position:fixed;
+    inset:0;
+    background:rgba(15,23,42,.65);
+    z-index:100;
+    align-items:center;
+    justify-content:center;
+    padding:20px;
+}
+
+.modal.show {
+    display:flex;
+}
+
+.modal-content {
+    width:100%;
+    max-width:450px;
+    background:white;
+    border-radius:20px;
+    padding:25px;
+}
+
+.modal-header {
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:20px;
+}
+
+.close {
+    width:35px;
+    height:35px;
+    border:0;
+    border-radius:9px;
+    cursor:pointer;
+    font-size:20px;
+    background:#f1f5f9;
+}
+
+.payment-total {
+    padding:18px;
+    text-align:center;
+    background:#eff6ff;
+    border-radius:14px;
+    margin-bottom:18px;
+}
+
+.payment-total small {
+    color:var(--muted);
+}
+
+.payment-total strong {
+    display:block;
+    color:var(--primary);
+    font-size:28px;
+    margin-top:5px;
+}
+
+.change-box {
+    display:none;
+    margin-top:14px;
+    padding:14px;
+    background:#dcfce7;
+    color:#166534;
+    border-radius:12px;
+}
+
+/* ================= TOAST ================= */
+
+.toast {
+    display:none;
+    position:fixed;
+    right:20px;
+    bottom:20px;
+    background:#0f172a;
+    color:white;
+    padding:14px 18px;
+    border-radius:12px;
+    z-index:300;
+    box-shadow:var(--shadow);
+}
+
+/* ================= RECEIPT ================= */
+
+#receipt {
+    display:none;
+}
+
+@media print {
+
+    body * {
+        visibility:hidden;
+    }
+
+    #receipt,
+    #receipt * {
+        visibility:visible;
+    }
+
+    #receipt {
+        display:block !important;
+        position:absolute;
+        top:0;
+        left:0;
+        width:80mm;
+        padding:10px;
+        color:black;
+        background:white;
+    }
+}
+
+/* ================= MOBILE ================= */
+
+@media(max-width:1000px) {
+
+    .stats {
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    .pos-grid {
+        grid-template-columns:1fr;
+    }
+
+    .cart {
+        position:static;
+    }
+
+    .settings-grid {
+        grid-template-columns:1fr;
+    }
+}
+
+@media(max-width:700px) {
+
+    .sidebar {
+        display:none;
+    }
+
+    .mobile-header {
+        display:flex;
+        position:fixed;
+        top:0;
+        left:0;
+        right:0;
+        height:60px;
+        background:var(--dark);
+        color:white;
+        z-index:50;
+        align-items:center;
+        justify-content:space-between;
+        padding:0 15px;
+    }
+
+    .main {
+        margin-left:0;
+        padding:75px 15px 20px;
+    }
+
+    .topbar h2 {
+        font-size:21px;
+    }
+
+    .stats {
+        gap:10px;
+    }
+
+    .stat-card {
+        padding:15px;
+    }
+
+    .stat-value {
+        font-size:18px;
+    }
+
+    .products {
+        grid-template-columns:1fr 1fr;
+    }
+}
+
+@media(max-width:430px) {
+
+    .products {
+        grid-template-columns:1fr;
+    }
+
+    .input-row {
+        grid-template-columns:1fr;
+    }
 }
 </style>
 </head>
 
 <body>
 
-<div class="login-card">
+<!-- ============================================================
+LOGIN
+============================================================ -->
 
-    <div class="logo">🛒</div>
+<div class="login-page" id="loginPage">
 
-    <h1>KasirKu</h1>
+    <div class="login-card">
 
-    <p>
-        Masukkan API kasir untuk masuk.
-        Nama operator akan terdeteksi otomatis.
-    </p>
+        <div class="logo">🛒</div>
 
-    <div class="error" id="error">
-        API kasir tidak ditemukan.
-    </div>
+        <h1>KasirKu</h1>
 
-    <form id="loginForm">
+        <p>
+            Masukkan API kasir untuk masuk.
+            Nama operator akan terdeteksi otomatis.
+        </p>
 
-        <label>
-            API / Kode Kasir
-        </label>
+        <div class="login-error" id="loginError">
+            API kasir tidak valid.
+        </div>
 
-        <input
-            type="password"
-            id="api"
-            placeholder="Masukkan API kasir"
-            autocomplete="off"
-            required
-        >
+        <form id="loginForm">
 
-        <button type="submit">
-            🔐 Masuk ke Sistem Kasir
-        </button>
+            <div class="form-group">
 
-    </form>
+                <label>
+                    API / Kode Kasir
+                </label>
 
-    <div class="info">
+                <input
+                    type="password"
+                    id="loginApi"
+                    placeholder="Masukkan API kasir"
+                    autocomplete="off"
+                    required
+                >
 
-        <b>API Kasir tersedia:</b>
+            </div>
 
-        <br><br>
+            <button
+                type="submit"
+                class="btn btn-primary full"
+            >
+                🔐 Masuk sebagai Kasir
+            </button>
 
-        Kasir 1:
-        <code>KASIR-001-2026</code>
+        </form>
 
-        <br>
-        → m.fakhri nur ikhwan
+        <div class="login-info">
 
-        <br><br>
+            <b>API Demo:</b>
 
-        Kasir 2:
-        <code>KASIR-002-2026</code>
+            <br><br>
 
-        <br>
-        → arjuna ali p.
+            API Kasir 1:
+            <code>KASIR-001-2026</code>
+
+            <br>
+
+            → m.fakhri nur ikhwan
+
+            <br><br>
+
+            API Kasir 2:
+            <code>KASIR-002-2026</code>
+
+            <br>
+
+            → arjuna ali p.
+
+        </div>
 
     </div>
 
 </div>
 
+<!-- ============================================================
+APP
+============================================================ -->
+
+<div class="app" id="app">
+
+    <div class="mobile-header">
+
+        <strong>
+            🛒 KasirKu
+        </strong>
+
+        <button
+            class="btn btn-light"
+            onclick="logout()"
+        >
+            Keluar
+        </button>
+
+    </div>
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+        <div class="brand">
+
+            <div class="brand-icon">
+                🛒
+            </div>
+
+            KasirKu
+
+        </div>
+
+        <button
+            class="nav-item active"
+            onclick="showPage('dashboard',this)"
+        >
+            📊 Dashboard
+        </button>
+
+        <button
+            class="nav-item"
+            onclick="showPage('kasir',this)"
+        >
+            🛒 Kasir
+        </button>
+
+        <button
+            class="nav-item"
+            onclick="showPage('riwayat',this)"
+        >
+            🧾 Riwayat
+        </button>
+
+        <button
+            class="nav-item"
+            onclick="showPage('produk',this)"
+        >
+            📦 Produk & Harga
+        </button>
+
+        <button
+            class="nav-item"
+            onclick="showPage('api',this)"
+        >
+            🔑 API Kasir
+        </button>
+
+        <div class="user-box">
+
+            <div
+                class="user-name"
+                id="sidebarUser"
+            >
+                -
+            </div>
+
+            <div class="user-role">
+                Operator Kasir
+            </div>
+
+        </div>
+
+    </aside>
+
+    <main class="main">
+
+        <!-- ====================================================
+        DASHBOARD
+        ==================================================== -->
+
+        <section
+            class="page active"
+            id="dashboard"
+        >
+
+            <div class="topbar">
+
+                <div>
+
+                    <h2>
+                        Dashboard
+                    </h2>
+
+                    <span style="color:#64748b;font-size:13px">
+                        Operator:
+                        <b id="dashboardUser">
+                            -
+                        </b>
+                    </span>
+
+                </div>
+
+                <button
+                    class="btn btn-danger"
+                    onclick="logout()"
+                >
+                    Keluar
+                </button>
+
+            </div>
+
+            <div class="stats">
+
+                <div class="stat-card">
+
+                    <div class="stat-label">
+                        Total Transaksi
+                    </div>
+
+                    <div
+                        class="stat-value"
+                        id="statTransactions"
+                    >
+                        0
+                    </div>
+
+                </div>
+
+                <div class="stat-card">
+
+                    <div class="stat-label">
+                        Omzet
+                    </div>
+
+                    <div
+                        class="stat-value"
+                        id="statRevenue"
+                    >
+                        Rp0
+                    </div>
+
+                </div>
+
+                <div class="stat-card">
+
+                    <div class="stat-label">
+                        Total Diskon
+                    </div>
+
+                    <div
+                        class="stat-value"
+                        id="statDiscount"
+                    >
+                        Rp0
+                    </div>
+
+                </div>
+
+                <div class="stat-card">
+
+                    <div class="stat-label">
+                        Produk Terjual
+                    </div>
+
+                    <div
+                        class="stat-value"
+                        id="statProducts"
+                    >
+                        0
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="card">
+
+                <div class="card-title">
+                    Transaksi Terakhir
+                </div>
+
+                <div class="table-wrapper">
+
+                    <table>
+
+                        <thead>
+
+                            <tr>
+                                <th>Waktu</th>
+                                <th>Kasir</th>
+                                <th>Total</th>
+                            </tr>
+
+                        </thead>
+
+                        <tbody
+                            id="dashboardTransactions"
+                        ></tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- ====================================================
+        KASIR
+        ==================================================== -->
+
+        <section
+            class="page"
+            id="kasir"
+        >
+
+            <div class="topbar">
+
+                <div>
+
+                    <h2>
+                        Kasir
+                    </h2>
+
+                    <span style="color:#64748b;font-size:13px">
+                        Operator:
+                        <b id="cashierPageUser">
+                            -
+                        </b>
+                    </span>
+
+                </div>
+
+            </div>
+
+            <div class="pos-grid">
+
+                <div class="card">
+
+                    <div class="card-title">
+                        Produk
+                    </div>
+
+                    <div
+                        class="products"
+                        id="productList"
+                    ></div>
+
+                </div>
+
+                <div class="card cart">
+
+                    <div class="card-title">
+                        Keranjang
+                    </div>
+
+                    <div
+                        class="cart-items"
+                        id="cartItems"
+                    ></div>
+
+                    <div class="cart-summary">
+
+                        <div class="summary-row">
+
+                            <span>
+                                Subtotal
+                            </span>
+
+                            <strong id="subtotal">
+                                Rp0
+                            </strong>
+
+                        </div>
+
+                        <div class="summary-row discount">
+
+                            <span>
+                                Diskon
+                            </span>
+
+                            <strong id="discount">
+                                - Rp0
+                            </strong>
+
+                        </div>
+
+                        <div class="summary-row total">
+
+                            <span>
+                                Total
+                            </span>
+
+                            <strong id="total">
+                                Rp0
+                            </strong>
+
+                        </div>
+
+                        <button
+                            class="btn btn-success full"
+                            style="margin-top:15px"
+                            onclick="openPayment()"
+                        >
+                            💵 Bayar
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- ====================================================
+        RIWAYAT
+        ==================================================== -->
+
+        <section
+            class="page"
+            id="riwayat"
+        >
+
+            <div class="topbar">
+
+                <div>
+                    <h2>
+                        Riwayat Transaksi
+                    </h2>
+
+                    <span style="color:#64748b;font-size:13px">
+                        Semua transaksi kasir
+                    </span>
+                </div>
+
+                <button
+                    class="btn btn-danger"
+                    onclick="clearHistory()"
+                >
+                    Hapus Riwayat
+                </button>
+
+            </div>
+
+            <div class="card">
+
+                <div class="table-wrapper">
+
+                    <table>
+
+                        <thead>
+
+                            <tr>
+                                <th>ID</th>
+                                <th>Waktu</th>
+                                <th>Kasir</th>
+                                <th>Subtotal</th>
+                                <th>Diskon</th>
+                                <th>Total</th>
+                            </tr>
+
+                        </thead>
+
+                        <tbody
+                            id="historyTable"
+                        ></tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- ====================================================
+        PRODUK
+        ==================================================== -->
+
+        <section
+            class="page"
+            id="produk"
+        >
+
+            <div class="topbar">
+
+                <div>
+
+                    <h2>
+                        Produk & Harga
+                    </h2>
+
+                    <span style="color:#64748b;font-size:13px">
+                        Atur harga dan diskon
+                    </span>
+
+                </div>
+
+            </div>
+
+            <div class="settings-grid">
+
+                <div class="card">
+
+                    <div class="card-title">
+                        Pengaturan Produk
+                    </div>
+
+                    <!-- ES TEH -->
+
+                    <div class="product-setting">
+
+                        <div class="setting-title">
+                            🍹 Es Teh
+                        </div>
+
+                        <div class="form-group">
+
+                            <label>
+                                Harga per pcs
+                            </label>
+
+                            <input
+                                type="number"
+                                id="teaPrice"
+                                min="0"
+                            >
+
+                        </div>
+
+                    </div>
+
+                    <!-- TAHU BAKSO -->
+
+                    <div class="product-setting">
+
+                        <div class="setting-title">
+                            🥟 Tahu Bakso
+                        </div>
+
+                        <div class="form-group">
+
+                            <label>
+                                Harga per pcs
+                            </label>
+
+                            <input
+                                type="number"
+                                id="tasoPrice"
+                                min="0"
+                            >
+
+                        </div>
+
+                        <div class="input-row">
+
+                            <div class="form-group">
+
+                                <label>
+                                    Minimal pembelian
+                                </label>
+
+                                <input
+                                    type="number"
+                                    id="discountMin"
+                                    min="1"
+                                >
+
+                            </div>
+
+                            <div class="form-group">
+
+                                <label>
+                                    Maksimal pembelian
+                                </label>
+
+                                <input
+                                    type="number"
+                                    id="discountMax"
+                                    min="1"
+                                >
+
+                            </div>
+
+                        </div>
+
+                        <div class="form-group">
+
+                            <label>
+                                Potongan harga
+                            </label>
+
+                            <input
+                                type="number"
+                                id="discountAmount"
+                                min="0"
+                            >
+
+                        </div>
+
+                    </div>
+
+                    <button
+                        class="btn btn-primary full"
+                        onclick="saveSettings()"
+                    >
+                        💾 Simpan Pengaturan
+                    </button>
+
+                </div>
+
+                <div class="card">
+
+                    <div class="card-title">
+                        Preview Promo
+                    </div>
+
+                    <div
+                        style="padding:18px;background:#f8fafc;border-radius:14px;line-height:2"
+                    >
+
+                        Harga Tahu Bakso:
+                        <b id="previewPrice">
+                            Rp0
+                        </b>
+
+                        <br>
+
+                        Minimal:
+                        <b id="previewMin">
+                            0
+                        </b>
+                        pcs
+
+                        <br>
+
+                        Potongan:
+                        <b id="previewDiscount">
+                            Rp0
+                        </b>
+
+                        <hr style="border:0;border-top:1px solid #e2e8f0">
+
+                        Total setelah promo:
+
+                        <div
+                            id="previewTotal"
+                            style="font-size:27px;font-weight:900;color:#16a34a"
+                        >
+                            Rp0
+                        </div>
+
+                    </div>
+
+                    <div
+                        style="margin-top:15px;padding:14px;background:#fff7ed;color:#9a3412;border-radius:12px;font-size:13px"
+                    >
+                        Contoh bawaan:
+                        Tahu Bakso Rp1.000/pcs.
+                        Beli 3 pcs mendapatkan potongan
+                        Rp1.000 sehingga total menjadi
+                        Rp2.000.
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- ====================================================
+        API KASIR
+        ==================================================== -->
+
+        <section
+            class="page"
+            id="api"
+        >
+
+            <div class="topbar">
+
+                <div>
+
+                    <h2>
+                        API Kasir
+                    </h2>
+
+                    <span style="color:#64748b;font-size:13px">
+                        API menentukan identitas operator
+                    </span>
+
+                </div>
+
+            </div>
+
+            <div class="card">
+
+                <div class="card-title">
+                    Daftar Operator
+                </div>
+
+                <div id="apiUsers"></div>
+
+                <button
+                    class="btn btn-primary"
+                    onclick="saveUsers()"
+                >
+                    💾 Simpan Perubahan
+                </button>
+
+                <div
+                    style="margin-top:18px;padding:15px;background:#fef2f2;color:#991b1b;border-radius:12px;font-size:13px"
+                >
+                    ⚠️ Karena aplikasi ini hanya menggunakan HTML,
+                    API merupakan kode akses lokal. Untuk keamanan
+                    tingkat produksi, validasi API sebaiknya dilakukan
+                    melalui backend/database.
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+<!-- ============================================================
+PAYMENT MODAL
+============================================================ -->
+
+<div
+    class="modal"
+    id="paymentModal"
+>
+
+    <div class="modal-content">
+
+        <div class="modal-header">
+
+            <h3>
+                Pembayaran
+            </h3>
+
+            <button
+                class="close"
+                onclick="closePayment()"
+            >
+                ×
+            </button>
+
+        </div>
+
+        <div class="payment-total">
+
+            <small>
+                Total Pembayaran
+            </small>
+
+            <strong id="paymentTotal">
+                Rp0
+            </strong>
+
+        </div>
+
+        <div class="form-group">
+
+            <label>
+                Uang pelanggan
+            </label>
+
+            <input
+                type="number"
+                id="paymentAmount"
+                min="0"
+                placeholder="Masukkan jumlah uang"
+                oninput="calculateChange()"
+            >
+
+        </div>
+
+        <div
+            class="change-box"
+            id="changeBox"
+        >
+
+            <div>
+                Kembalian
+            </div>
+
+            <strong
+                id="changeAmount"
+                style="font-size:22px"
+            ></strong>
+
+        </div>
+
+        <button
+            class="btn btn-success full"
+            style="margin-top:17px"
+            onclick="completePayment()"
+        >
+            ✅ Selesaikan Transaksi
+        </button>
+
+    </div>
+
+</div>
+
+<!-- ============================================================
+RECEIPT
+============================================================ -->
+
+<div id="receipt">
+
+    <div style="text-align:center">
+
+        <h2>KASIRKU</h2>
+
+        <div style="font-size:11px">
+            Struk Pembayaran
+        </div>
+
+        <hr>
+
+    </div>
+
+    <div id="receiptContent"></div>
+
+    <hr>
+
+    <div style="display:flex;justify-content:space-between">
+        <span>Total</span>
+        <strong id="receiptTotal"></strong>
+    </div>
+
+    <div style="display:flex;justify-content:space-between">
+        <span>Bayar</span>
+        <strong id="receiptPayment"></strong>
+    </div>
+
+    <div style="display:flex;justify-content:space-between">
+        <span>Kembali</span>
+        <strong id="receiptChange"></strong>
+    </div>
+
+    <br>
+
+    <div style="text-align:center;font-size:11px">
+        Terima kasih telah berbelanja.
+    </div>
+
+</div>
+
+<div
+    class="toast"
+    id="toast"
+></div>
+
 <script>
 
-/*
-    Karena data kasir berada di file
-    data-kasir.html, index.html akan
-    membacanya melalui iframe tersembunyi.
-*/
-
-let dataFrame = document.createElement("iframe");
-
-dataFrame.style.display = "none";
-
-dataFrame.src = "data-kasir.html";
-
-document.body.appendChild(dataFrame);
-
+/* ============================================================
+DATA KASIR
+============================================================ */
 
 /*
-    Proses login.
+    API menjadi IDENTITAS KASIR.
+
+    API:
+    KASIR-001-2026
+    -> m.fakhri nur ikhwan
+
+    KASIR:
+    KASIR-002-2026
+    -> arjuna ali p.
 */
+
+const defaultUsers = [
+
+    {
+        id:"kasir-001",
+        name:"m.fakhri nur ikhwan",
+        api:"KASIR-001-2026"
+    },
+
+    {
+        id:"kasir-002",
+        name:"arjuna ali p.",
+        api:"KASIR-002-2026"
+    }
+
+];
+
+
+/* ============================================================
+DATA PRODUK
+============================================================ */
+
+const defaultProducts = [
+
+    {
+        id:"es-teh",
+        name:"Es Teh",
+        price:5000,
+        icon:"🍹",
+        type:"normal"
+    },
+
+    {
+        id:"tahu-bakso",
+        name:"Tahu Bakso",
+        price:1000,
+        icon:"🥟",
+        type:"discount",
+
+        /*
+            Beli 3 pcs:
+            3 x Rp1.000 = Rp3.000
+            diskon Rp1.000
+            total = Rp2.000
+        */
+
+        min:3,
+        max:3,
+        discount:1000
+    }
+
+];
+
+
+/* ============================================================
+LOCAL STORAGE
+============================================================ */
+
+let users =
+    JSON.parse(localStorage.getItem("kasir_users"));
+
+if (!users) {
+
+    users = defaultUsers;
+
+    localStorage.setItem(
+        "kasir_users",
+        JSON.stringify(users)
+    );
+}
+
+
+let products =
+    JSON.parse(localStorage.getItem("kasir_products"));
+
+if (!products) {
+
+    products = defaultProducts;
+
+    localStorage.setItem(
+        "kasir_products",
+        JSON.stringify(products)
+    );
+}
+
+
+let transactions =
+    JSON.parse(localStorage.getItem("kasir_transactions")) || [];
+
+
+let cart = [];
+
+let currentUser = null;
+
+
+/* ============================================================
+FORMAT RUPIAH
+============================================================ */
+
+function rupiah(value) {
+
+    return new Intl.NumberFormat(
+        "id-ID",
+        {
+            style:"currency",
+            currency:"IDR",
+            maximumFractionDigits:0
+        }
+    ).format(value || 0);
+
+}
+
+
+/* ============================================================
+LOGIN BERDASARKAN API
+============================================================ */
 
 document
 .getElementById("loginForm")
-.addEventListener("submit", function(e) {
+.addEventListener("submit",function(e){
 
     e.preventDefault();
 
     const api =
         document
-        .getElementById("api")
+        .getElementById("loginApi")
         .value
         .trim();
 
-    const frameWindow =
-        dataFrame.contentWindow;
 
     /*
-        DATA_KASIR berasal dari
-        data-kasir.html.
+        API dicari.
+        Nama tidak dimasukkan oleh operator.
+        Nama otomatis mengikuti API.
     */
-
-    const users =
-        frameWindow.DATA_KASIR.users;
 
     const user =
         users.find(
-            item => item.api === api
+            u => u.api === api
         );
+
 
     if (!user) {
 
         document
-        .getElementById("error")
-        .style.display = "block";
+        .getElementById("loginError")
+        .style.display="block";
 
         return;
     }
 
+
+    currentUser = user;
+
+
+    document
+    .getElementById("loginError")
+    .style.display="none";
+
+
+    document
+    .getElementById("loginPage")
+    .style.display="none";
+
+
+    document
+    .getElementById("app")
+    .style.display="block";
+
+
     /*
-        Simpan identitas login sementara.
+        Nama otomatis muncul di seluruh sistem.
     */
 
-    sessionStorage.setItem(
-        "kasir_login_api",
-        user.api
+    document
+    .getElementById("sidebarUser")
+    .textContent=user.name;
+
+
+    document
+    .getElementById("dashboardUser")
+    .textContent=user.name;
+
+
+    document
+    .getElementById("cashierPageUser")
+    .textContent=user.name;
+
+
+    renderProducts();
+    renderCart();
+    renderHistory();
+    updateDashboard();
+    renderSettings();
+    renderUsers();
+
+
+    showToast(
+        "Login berhasil sebagai " + user.name
     );
-
-    sessionStorage.setItem(
-        "kasir_login_name",
-        user.name
-    );
-
-    /*
-        Pindah ke aplikasi kasir.
-    */
-
-    window.location.href =
-        "data-kasir.html";
 
 });
+
+
+/* ============================================================
+LOGOUT
+============================================================ */
+
+function logout(){
+
+    cart=[];
+    currentUser=null;
+
+    document
+    .getElementById("app")
+    .style.display="none";
+
+    document
+    .getElementById("loginPage")
+    .style.display="flex";
+
+    document
+    .getElementById("loginApi")
+    .value="";
+
+}
+
+
+/* ============================================================
+NAVIGASI
+============================================================ */
+
+function showPage(pageId,element){
+
+    document
+    .querySelectorAll(".page")
+    .forEach(
+        page => page.classList.remove("active")
+    );
+
+
+    document
+    .querySelectorAll(".nav-item")
+    .forEach(
+        nav => nav.classList.remove("active")
+    );
+
+
+    document
+    .getElementById(pageId)
+    .classList.add("active");
+
+
+    if(element){
+        element.classList.add("active");
+    }
+
+
+    if(pageId==="dashboard"){
+        updateDashboard();
+    }
+
+
+    if(pageId==="riwayat"){
+        renderHistory();
+    }
+
+}
+
+
+/* ============================================================
+RENDER PRODUK
+============================================================ */
+
+function renderProducts(){
+
+    const container =
+        document.getElementById("productList");
+
+    container.innerHTML="";
+
+
+    products.forEach(product=>{
+
+        let info =
+            "Klik untuk menambahkan";
+
+
+        if(product.type==="discount"){
+
+            info =
+                `Beli ${product.min} pcs →
+                diskon ${rupiah(product.discount)}`;
+
+        }
+
+
+        container.innerHTML += `
+
+            <div
+                class="product-card"
+                onclick="addToCart('${product.id}')"
+            >
+
+                <div class="product-icon">
+                    ${product.icon}
+                </div>
+
+                <div class="product-name">
+                    ${product.name}
+                </div>
+
+                <div class="product-price">
+                    ${rupiah(product.price)}
+                </div>
+
+                <div class="product-info">
+                    ${info}
+                </div>
+
+            </div>
+
+        `;
+
+    });
+
+}
+
+
+/* ============================================================
+TAMBAH KERANJANG
+============================================================ */
+
+function addToCart(productId){
+
+    const product =
+        products.find(
+            p => p.id===productId
+        );
+
+
+    if(!product) return;
+
+
+    const existing =
+        cart.find(
+            item => item.id===productId
+        );
+
+
+    if(existing){
+
+        existing.qty++;
+
+    }else{
+
+        cart.push({
+            id:productId,
+            qty:1
+        });
+
+    }
+
+
+    renderCart();
+
+    showToast(
+        product.name + " ditambahkan"
+    );
+
+}
+
+
+/* ============================================================
+UBAH QTY
+============================================================ */
+
+function changeQty(productId,amount){
+
+    const item =
+        cart.find(
+            i => i.id===productId
+        );
+
+
+    if(!item) return;
+
+
+    item.qty += amount;
+
+
+    if(item.qty<=0){
+
+        cart =
+            cart.filter(
+                i => i.id!==productId
+            );
+
+    }
+
+
+    renderCart();
+
+}
+
+
+/* ============================================================
+HITUNG KERANJANG
+============================================================ */
+
+function calculateCart(){
+
+    let subtotal=0;
+
+    let discount=0;
+
+
+    cart.forEach(item=>{
+
+        const product =
+            products.find(
+                p => p.id===item.id
+            );
+
+
+        if(!product) return;
+
+
+        subtotal +=
+            product.price * item.qty;
+
+
+        /*
+            SISTEM PROMO:
+
+            min = jumlah minimum
+            max = jumlah maksimum
+
+            Jika qty >= min dan <= max:
+            diskon diberikan satu kali.
+
+            Jika qty melebihi max:
+            diskon diberikan berdasarkan kelipatan max.
+
+            Contoh default:
+            max 3
+            diskon 1.000
+
+            3 pcs = diskon 1.000
+            6 pcs = diskon 2.000
+            9 pcs = diskon 3.000
+        */
+
+        if(
+            product.type==="discount"
+        ){
+
+            const min =
+                Number(product.min);
+
+            const max =
+                Number(product.max);
+
+            const discountAmount =
+                Number(product.discount);
+
+
+            if(
+                item.qty >= min &&
+                item.qty <= max
+            ){
+
+                discount +=
+                    discountAmount;
+
+            }
+
+            else if(
+                item.qty > max
+            ){
+
+                const groups =
+                    Math.floor(
+                        item.qty / max
+                    );
+
+
+                discount +=
+                    groups *
+                    discountAmount;
+
+            }
+
+        }
+
+    });
+
+
+    if(discount>subtotal){
+
+        discount=subtotal;
+
+    }
+
+
+    return {
+
+        subtotal:subtotal,
+
+        discount:discount,
+
+        total:
+            subtotal-discount
+
+    };
+
+}
+
+
+/* ============================================================
+RENDER KERANJANG
+============================================================ */
+
+function renderCart(){
+
+    const container =
+        document.getElementById("cartItems");
+
+
+    if(cart.length===0){
+
+        container.innerHTML=`
+
+            <div class="cart-empty">
+
+                🛒
+
+                <br><br>
+
+                Belum ada produk
+
+            </div>
+
+        `;
+
+    }
+
+    else{
+
+        container.innerHTML="";
+
+
+        cart.forEach(item=>{
+
+            const product =
+                products.find(
+                    p => p.id===item.id
+                );
+
+
+            if(!product) return;
+
+
+            container.innerHTML += `
+
+                <div class="cart-item">
+
+                    <div>
+
+                        <div class="cart-item-name">
+                            ${product.name}
+                        </div>
+
+                        <div class="cart-item-price">
+                            ${rupiah(product.price)}
+                            / pcs
+                        </div>
+
+                        <div class="qty">
+
+                            <button
+                                onclick="changeQty(
+                                    '${product.id}',
+                                    -1
+                                )"
+                            >
+                                −
+                            </button>
+
+                            <strong>
+                                ${item.qty}
+                            </strong>
+
+                            <button
+                                onclick="changeQty(
+                                    '${product.id}',
+                                    1
+                                )"
+                            >
+                                +
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                    <strong>
+                        ${rupiah(
+                            product.price *
+                            item.qty
+                        )}
+                    </strong>
+
+                </div>
+
+            `;
+
+        });
+
+    }
+
+
+    const result =
+        calculateCart();
+
+
+    document
+    .getElementById("subtotal")
+    .textContent =
+        rupiah(result.subtotal);
+
+
+    document
+    .getElementById("discount")
+    .textContent =
+        "- " +
+        rupiah(result.discount);
+
+
+    document
+    .getElementById("total")
+    .textContent =
+        rupiah(result.total);
+
+}
+
+
+/* ============================================================
+PEMBAYARAN
+============================================================ */
+
+function openPayment(){
+
+    if(cart.length===0){
+
+        showToast(
+            "Keranjang masih kosong"
+        );
+
+        return;
+    }
+
+
+    const result =
+        calculateCart();
+
+
+    document
+    .getElementById("paymentTotal")
+    .textContent =
+        rupiah(result.total);
+
+
+    document
+    .getElementById("paymentAmount")
+    .value="";
+
+
+    document
+    .getElementById("changeBox")
+    .style.display="none";
+
+
+    document
+    .getElementById("paymentModal")
+    .classList.add("show");
+
+
+    setTimeout(()=>{
+
+        document
+        .getElementById("paymentAmount")
+        .focus();
+
+    },100);
+
+}
+
+
+function closePayment(){
+
+    document
+    .getElementById("paymentModal")
+    .classList.remove("show");
+
+}
+
+
+/* ============================================================
+KEMBALIAN
+============================================================ */
+
+function calculateChange(){
+
+    const payment =
+        Number(
+            document
+            .getElementById("paymentAmount")
+            .value
+        );
+
+
+    const result =
+        calculateCart();
+
+
+    const box =
+        document
+        .getElementById("changeBox");
+
+
+    if(!payment){
+
+        box.style.display="none";
+
+        return;
+    }
+
+
+    box.style.display="block";
+
+
+    if(payment>=result.total){
+
+        box.style.background="#dcfce7";
+        box.style.color="#166534";
+
+
+        document
+        .getElementById("changeAmount")
+        .textContent =
+            rupiah(
+                payment-result.total
+            );
+
+    }
+
+    else{
+
+        box.style.background="#fee2e2";
+        box.style.color="#991b1b";
+
+
+        document
+        .getElementById("changeAmount")
+        .textContent =
+            "Kurang " +
+            rupiah(
+                result.total-payment
+            );
+
+    }
+
+}
+
+
+/* ============================================================
+SELESAIKAN TRANSAKSI
+============================================================ */
+
+function completePayment(){
+
+    const payment =
+        Number(
+            document
+            .getElementById("paymentAmount")
+            .value
+        );
+
+
+    const result =
+        calculateCart();
+
+
+    if(!payment){
+
+        showToast(
+            "Masukkan jumlah pembayaran"
+        );
+
+        return;
+    }
+
+
+    if(payment<result.total){
+
+        showToast(
+            "Uang pelanggan belum cukup"
+        );
+
+        return;
+    }
+
+
+    /*
+        Nama kasir disimpan dari currentUser.
+
+        Jadi transaksi akan mencatat:
+
+        m.fakhri nur ikhwan
+
+        atau
+
+        arjuna ali p.
+    */
+
+    const transaction={
+
+        id:
+            "TRX-" +
+            Date.now()
+            .toString()
+            .slice(-8),
+
+        time:
+            new Date()
+            .toLocaleString("id-ID"),
+
+        cashier:
+            currentUser.name,
+
+        cashierApi:
+            currentUser.api,
+
+        items:
+            cart.map(item=>{
+
+                const product =
+                    products.find(
+                        p => p.id===item.id
+                    );
+
+
+                return {
+
+                    name:product.name,
+
+                    price:product.price,
+
+                    qty:item.qty
+
+                };
+
+            }),
+
+        subtotal:
+            result.subtotal,
+
+        discount:
+            result.discount,
+
+        total:
+            result.total,
+
+        payment:
+            payment,
+
+        change:
+            payment-result.total
+
+    };
+
+
+    transactions.unshift(
+        transaction
+    );
+
+
+    localStorage.setItem(
+        "kasir_transactions",
+        JSON.stringify(transactions)
+    );
+
+
+    createReceipt(transaction);
+
+
+    cart=[];
+
+
+    renderCart();
+    renderHistory();
+    updateDashboard();
+
+
+    closePayment();
+
+
+    document
+    .getElementById("receipt")
+    .style.display="block";
+
+
+    window.print();
+
+
+    document
+    .getElementById("receipt")
+    .style.display="none";
+
+
+    showToast(
+        "Transaksi berhasil oleh " +
+        currentUser.name
+    );
+
+}
+
+
+/* ============================================================
+STRUK
+============================================================ */
+
+function createReceipt(transaction){
+
+    const container =
+        document
+        .getElementById("receiptContent");
+
+
+    container.innerHTML=`
+
+        <div style="font-size:11px">
+
+            <div>
+                ID: ${transaction.id}
+            </div>
+
+            <div>
+                Kasir:
+                ${transaction.cashier}
+            </div>
+
+            <div>
+                ${transaction.time}
+            </div>
+
+        </div>
+
+        <br>
+
+    `;
+
+
+    transaction.items.forEach(item=>{
+
+        container.innerHTML += `
+
+            <div
+                style="
+                    display:flex;
+                    justify-content:space-between;
+                    font-size:11px;
+                    margin-bottom:5px;
+                "
+            >
+
+                <span>
+
+                    ${item.name}
+
+                    <br>
+
+                    ${item.qty}
+                    x
+                    ${rupiah(item.price)}
+
+                </span>
+
+                <strong>
+                    ${rupiah(
+                        item.qty *
+                        item.price
+                    )}
+                </strong>
+
+            </div>
+
+        `;
+
+    });
+
+
+    container.innerHTML += `
+
+        <hr>
+
+        <div style="
+            display:flex;
+            justify-content:space-between;
+            font-size:11px
+        ">
+
+            <span>
+                Subtotal
+            </span>
+
+            <strong>
+                ${rupiah(
+                    transaction.subtotal
+                )}
+            </strong>
+
+        </div>
+
+        <div style="
+            display:flex;
+            justify-content:space-between;
+            font-size:11px;
+            color:green
+        ">
+
+            <span>
+                Diskon
+            </span>
+
+            <strong>
+                - ${rupiah(
+                    transaction.discount
+                )}
+            </strong>
+
+        </div>
+
+    `;
+
+
+    document
+    .getElementById("receiptTotal")
+    .textContent =
+        rupiah(transaction.total);
+
+
+    document
+    .getElementById("receiptPayment")
+    .textContent =
+        rupiah(transaction.payment);
+
+
+    document
+    .getElementById("receiptChange")
+    .textContent =
+        rupiah(transaction.change);
+
+}
+
+
+/* ============================================================
+RIWAYAT
+============================================================ */
+
+function renderHistory(){
+
+    const table =
+        document
+        .getElementById("historyTable");
+
+
+    if(transactions.length===0){
+
+        table.innerHTML=`
+
+            <tr>
+
+                <td
+                    colspan="6"
+                    style="
+                        text-align:center;
+                        color:#64748b
+                    "
+                >
+                    Belum ada transaksi
+                </td>
+
+            </tr>
+
+        `;
+
+        return;
+    }
+
+
+    table.innerHTML="";
+
+
+    transactions.forEach(transaction=>{
+
+        table.innerHTML += `
+
+            <tr>
+
+                <td>
+                    <span class="badge">
+                        ${transaction.id}
+                    </span>
+                </td>
+
+                <td>
+                    ${transaction.time}
+                </td>
+
+                <td>
+                    <strong>
+                        ${transaction.cashier}
+                    </strong>
+                </td>
+
+                <td>
+                    ${rupiah(
+                        transaction.subtotal
+                    )}
+                </td>
+
+                <td style="color:#16a34a">
+                    - ${rupiah(
+                        transaction.discount
+                    )}
+                </td>
+
+                <td>
+                    <strong>
+                        ${rupiah(
+                            transaction.total
+                        )}
+                    </strong>
+                </td>
+
+            </tr>
+
+        `;
+
+    });
+
+}
+
+
+/* ============================================================
+HAPUS RIWAYAT
+============================================================ */
+
+function clearHistory(){
+
+    if(
+        !confirm(
+            "Yakin ingin menghapus seluruh riwayat?"
+        )
+    ){
+
+        return;
+
+    }
+
+
+    transactions=[];
+
+
+    localStorage.setItem(
+        "kasir_transactions",
+        JSON.stringify(transactions)
+    );
+
+
+    renderHistory();
+    updateDashboard();
+
+
+    showToast(
+        "Riwayat berhasil dihapus"
+    );
+
+}
+
+
+/* ============================================================
+DASHBOARD
+============================================================ */
+
+function updateDashboard(){
+
+    let revenue=0;
+    let discount=0;
+    let productsSold=0;
+
+
+    transactions.forEach(transaction=>{
+
+        revenue +=
+            transaction.total;
+
+        discount +=
+            transaction.discount;
+
+
+        transaction.items.forEach(item=>{
+
+            productsSold +=
+                item.qty;
+
+        });
+
+    });
+
+
+    document
+    .getElementById("statTransactions")
+    .textContent =
+        transactions.length;
+
+
+    document
+    .getElementById("statRevenue")
+    .textContent =
+        rupiah(revenue);
+
+
+    document
+    .getElementById("statDiscount")
+    .textContent =
+        rupiah(discount);
+
+
+    document
+    .getElementById("statProducts")
+    .textContent =
+        productsSold;
+
+
+    const tbody =
+        document
+        .getElementById("dashboardTransactions");
+
+
+    tbody.innerHTML="";
+
+
+    transactions
+    .slice(0,8)
+    .forEach(transaction=>{
+
+        tbody.innerHTML += `
+
+            <tr>
+
+                <td>
+                    ${transaction.time}
+                </td>
+
+                <td>
+                    <strong>
+                        ${transaction.cashier}
+                    </strong>
+                </td>
+
+                <td>
+                    ${rupiah(
+                        transaction.total
+                    )}
+                </td>
+
+            </tr>
+
+        `;
+
+    });
+
+}
+
+
+/* ============================================================
+PENGATURAN PRODUK
+============================================================ */
+
+function renderSettings(){
+
+    const tea =
+        products.find(
+            p=>p.id==="es-teh"
+        );
+
+
+    const taso =
+        products.find(
+            p=>p.id==="tahu-bakso"
+        );
+
+
+    document
+    .getElementById("teaPrice")
+    .value =
+        tea.price;
+
+
+    document
+    .getElementById("tasoPrice")
+    .value =
+        taso.price;
+
+
+    document
+    .getElementById("discountMin")
+    .value =
+        taso.min;
+
+
+    document
+    .getElementById("discountMax")
+    .value =
+        taso.max;
+
+
+    document
+    .getElementById("discountAmount")
+    .value =
+        taso.discount;
+
+
+    updatePreview();
+
+}
+
+
+function saveSettings(){
+
+    const tea =
+        products.find(
+            p=>p.id==="es-teh"
+        );
+
+
+    const taso =
+        products.find(
+            p=>p.id==="tahu-bakso"
+        );
+
+
+    tea.price =
+        Math.max(
+            0,
+            Number(
+                document
+                .getElementById("teaPrice")
+                .value
+            )
+        );
+
+
+    taso.price =
+        Math.max(
+            0,
+            Number(
+                document
+                .getElementById("tasoPrice")
+                .value
+            )
+        );
+
+
+    taso.min =
+        Math.max(
+            1,
+            Number(
+                document
+                .getElementById("discountMin")
+                .value
+            )
+        );
+
+
+    taso.max =
+        Math.max(
+            taso.min,
+            Number(
+                document
+                .getElementById("discountMax")
+                .value
+            )
+        );
+
+
+    taso.discount =
+        Math.max(
+            0,
+            Number(
+                document
+                .getElementById("discountAmount")
+                .value
+            )
+        );
+
+
+    localStorage.setItem(
+        "kasir_products",
+        JSON.stringify(products)
+    );
+
+
+    renderProducts();
+    renderCart();
+    renderSettings();
+
+
+    showToast(
+        "Harga dan promo berhasil disimpan"
+    );
+
+}
+
+
+/* ============================================================
+PREVIEW PROMO
+============================================================ */
+
+function updatePreview(){
+
+    const price =
+        Number(
+            document
+            .getElementById("tasoPrice")
+            .value || 0
+        );
+
+
+    const min =
+        Number(
+            document
+            .getElementById("discountMin")
+            .value || 1
+        );
+
+
+    const discount =
+        Number(
+            document
+            .getElementById("discountAmount")
+            .value || 0
+        );
+
+
+    const total =
+        Math.max(
+            0,
+            price * min - discount
+        );
+
+
+    document
+    .getElementById("previewPrice")
+    .textContent =
+        rupiah(price);
+
+
+    document
+    .getElementById("previewMin")
+    .textContent =
+        min;
+
+
+    document
+    .getElementById("previewDiscount")
+    .textContent =
+        rupiah(discount);
+
+
+    document
+    .getElementById("previewTotal")
+    .textContent =
+        rupiah(total);
+
+}
+
+
+[
+    "tasoPrice",
+    "discountMin",
+    "discountMax",
+    "discountAmount"
+]
+.forEach(id=>{
+
+    document
+    .getElementById(id)
+    .addEventListener(
+        "input",
+        updatePreview
+    );
+
+});
+
+
+/* ============================================================
+API KASIR
+============================================================ */
+
+function renderUsers(){
+
+    const container =
+        document
+        .getElementById("apiUsers");
+
+
+    container.innerHTML="";
+
+
+    users.forEach((user,index)=>{
+
+        container.innerHTML += `
+
+            <div class="api-user">
+
+                <div class="api-user-title">
+
+                    Operator Kasir ${index+1}
+
+                </div>
+
+                <div class="api-identity">
+
+                    👤 Identitas otomatis:
+
+                    <br>
+
+                    <strong>
+                        ${escapeHtml(user.name)}
+                    </strong>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label>
+                        Nama Kasir
+                    </label>
+
+                    <input
+                        type="text"
+                        id="userName${index}"
+                        value="${escapeHtml(user.name)}"
+                    >
+
+                </div>
+
+                <div class="form-group">
+
+                    <label>
+                        API / Kode Kasir
+                    </label>
+
+                    <input
+                        type="text"
+                        id="userApi${index}"
+                        value="${escapeHtml(user.api)}"
+                    >
+
+                </div>
+
+            </div>
+
+        `;
+
+    });
+
+}
+
+
+/* ============================================================
+SIMPAN API
+============================================================ */
+
+function saveUsers(){
+
+    users.forEach((user,index)=>{
+
+        const name =
+            document
+            .getElementById(
+                "userName"+index
+            )
+            .value
+            .trim();
+
+
+        const api =
+            document
+            .getElementById(
+                "userApi"+index
+            )
+            .value
+            .trim();
+
+
+        if(name && api){
+
+            user.name=name;
+            user.api=api;
+
+        }
+
+    });
+
+
+    localStorage.setItem(
+        "kasir_users",
+        JSON.stringify(users)
+    );
+
+
+    /*
+        Jika kasir sedang login,
+        identitas langsung diperbarui.
+    */
+
+    if(currentUser){
+
+        const updated =
+            users.find(
+                u=>u.id===currentUser.id
+            );
+
+
+        if(updated){
+
+            currentUser=updated;
+
+
+            document
+            .getElementById("sidebarUser")
+            .textContent=
+                updated.name;
+
+
+            document
+            .getElementById("dashboardUser")
+            .textContent=
+                updated.name;
+
+
+            document
+            .getElementById("cashierPageUser")
+            .textContent=
+                updated.name;
+
+        }
+
+    }
+
+
+    renderUsers();
+
+
+    showToast(
+        "Data API kasir berhasil diperbarui"
+    );
+
+}
+
+
+/* ============================================================
+ESCAPE HTML
+============================================================ */
+
+function escapeHtml(text){
+
+    return String(text)
+        .replace(/&/g,"&amp;")
+        .replace(/</g,"&lt;")
+        .replace(/>/g,"&gt;")
+        .replace(/"/g,"&quot;")
+        .replace(/'/g,"&#039;");
+
+}
+
+
+/* ============================================================
+TOAST
+============================================================ */
+
+function showToast(message){
+
+    const toast =
+        document
+        .getElementById("toast");
+
+
+    toast.textContent=message;
+
+    toast.style.display="block";
+
+
+    setTimeout(()=>{
+
+        toast.style.display="none";
+
+    },2500);
+
+}
+
+
+/* ============================================================
+INIT
+============================================================ */
+
+renderProducts();
+renderCart();
+renderHistory();
+updateDashboard();
+renderSettings();
+renderUsers();
 
 </script>
 
